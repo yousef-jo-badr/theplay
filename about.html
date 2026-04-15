@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Always Chat Official</title>
+    <style>
+        /* --- ROBLOX WHITE VIBE (Inherited Styles) --- */
+        :root {
+            --rbx-blue: #00A2FF;
+            --rbx-green: #00B06F;
+            --rbx-bg: #FFFFFF;
+            --card-gray: #F2F4F5;
+            --text: #393B3D;
+            
+            --color-owner: #FF4747;
+            --color-dev: #00A2FF;
+            --color-mod: #2ECC71;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "HCo Gotham SSm", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--rbx-bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            border-bottom: 2px solid #eee;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 800;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--rbx-blue); transform: scale(1.1); }
+
+        /* --- CONTENT SECTIONS --- */
+        .container {
+            max-width: 1000px;
+            margin: 120px auto 50px;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--rbx-blue);
+            margin-bottom: 20px;
+        }
+
+        .about-card {
+            background: var(--card-gray);
+            padding: 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            border: 2px solid #eee;
+            margin-bottom: 40px;
+        }
+
+        /* --- TEAM GRID --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .team-member {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid #eee;
+            transition: 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 50px;
+            background: var(--rbx-blue);
+            color: white;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* --- EMOJI BACKGROUND --- */
+        #emoji-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear forwards;
+            opacity: 0.3;
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="emoji-container"></div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html" style="color: var(--rbx-blue);">ABOUT</a>
+        <a href="index.html#devs">DEVS</a>
+        <a href="career.html">CAREER</a>
+        <a href="index.html#play">PLAY</a>
+    </nav>
+
+    <div class="container">
+        <h1 class="section-title">ABOUT US</h1>
+        
+        <div class="about-card">
+            <p>Always Chat is a community-driven platform dedicated to bringing people together. Inspired by clean aesthetics and interactive environments, we aim to provide the most stable and fun chatting experience on the web.</p>
+        </div>
+
+        <h2 style="font-size: 2rem; margin-bottom: 20px;">The Leadership</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <h3>Admin Team</h3>
+                <span class="role-badge" style="background: var(--color-owner);">Owner</span>
+            </div>
+            <div class="team-member">
+                <h3>Development Core</h3>
+                <span class="role-badge" style="background: var(--color-dev);">Developer</span>
+            </div>
+            <div class="team-member">
+                <h3>Safety Squad</h3>
+                <span class="role-badge" style="background: var(--color-mod);">Moderator</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; enjoy the game and fun chat :)</p>
+    </footer>
+
+    <script>
+        // --- EMOJI RAIN EFFECT ---
+        const container = document.getElementById('emoji-container');
+        const emojis = ['💬', '✨', '🔥', '⭐', '🚀', '☁️'];
+
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = Math.random() * 3 + 2 + 's';
+            container.appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 5000);
+        }
+
+        setInterval(createEmoji, 300);
+    </script>
+</body>
+</html>

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Always Chat | Development Team</title>
+    <style>
+        /* --- ROBLOX WHITE VIBE --- */
+        :root {
+            --rbx-blue: #00A2FF;
+            --rbx-green: #00B06F;
+            --rbx-bg: #FFFFFF;
+            --card-gray: #F2F4F5;
+            --text: #393B3D;
+            
+            /* Rank Colors */
+            --color-owner: #FF4747;
+            --color-exec: #FF8C00;
+            --color-lead: #D4AF37;
+            --color-dev: #00A2FF;
+            --color-head-admin: #9B59B6;
+            --color-admin: #E67E22;
+            --color-mod: #2ECC71;
+            --color-vip: #F1C40F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "HCo Gotham SSm", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--rbx-bg);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        #emoji-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear forwards;
+            opacity: 0.4;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            border-bottom: 2px solid #eee;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 800;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--rbx-blue); transform: scale(1.1); }
+
+        /* --- HERO --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 150px 20px 50px 20px;
+            z-index: 10;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--rbx-blue);
+            margin-bottom: 10px;
+        }
+
+        /* --- DEV GRID --- */
+        section {
+            position: relative;
+            z-index: 10;
+            padding: 50px 10% 100px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-weight: 900;
+        }
+
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .dev-card {
+            background: #fff;
+            padding: 30px 20px;
+            border-radius: 20px;
+            border: 2px solid #eee;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dev-card h3 { 
+            margin-bottom: 8px; 
+            font-size: 1.4rem; 
+            color: var(--text);
+        }
+
+        .dev-card p { 
+            font-weight: 800; 
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            letter-spacing: 0.5px;
+        }
+
+        .dev-card:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08); 
+        }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            background: var(--card-gray);
+            font-weight: bold;
+            color: #999;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="emoji-container"></div>
+
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="about.html">ABOUT</a>
+        <a href="#devs">THE TEAM</a>
+        <a href="career.html">CAREER</a>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>THE ARCHITECTS</h1>
+        <p style="font-weight: 700; color: #777;">Meet the staff behind Always Chat Official</p>
+    </header>
+
+    <section id="devs">
+        <h2 class="section-title">Development & Staff</h2>
+        <div class="dev-grid">
+            <div class="dev-card" style="border-color: var(--color-owner);">
+                <h3>Unknown</h3>
+                <p style="color: var(--color-owner);">[-Owner-]</p>
+                <p style="color: var(--color-owner);">the creator of the game</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-lead);">
+                <h3>queso</h3>
+                <p style="color: var(--color-lead);">-Lead Developer-</p>
+                 <p style="color: var(--color-lead);">the bridge to the ultimate game</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-lead);">
+                <h3>3AATROX</h3>
+                <p style="color: var(--color-lead);">-Lead Developer-</p>
+                <p style="color: var(--color-lead);">the bridge to the ultimate game</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-exec);">
+                <h3>saud</h3>
+                <p style="color: var(--color-exec);">-Executive Manager-</p>
+                <p style="color: var(--color-exec);">the bridge to the ultimate game</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>Unknown_Security</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the designing and creativity</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>duck</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the thinker of the updates</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>MULTIBLOX_Dev</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the builder of the features</p>
+            </div>
+             <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>MULTIBLOX_Dev</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the builder of the features</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>helloiamcoolboy</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the innovator of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>Elmo</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the maker of the updates</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-head-admin);">
+                <h3>cream</h3>
+                <p style="color: var(--color-head-admin);">-Head Admin-</p>
+                <p style="color: var(--color-head-admin);">the leader of the staff</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-head-admin);">
+                <h3>creaminbeetweens</h3>
+                <p style="color: var(--color-head-admin);">-Head Admin-</p>
+                <p style="color: var(--color-head-admin);">the leader of the staff</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-admin);">
+                <h3>Universe123Plays</h3>
+                <p style="color: var(--color-admin);">-Admin-</p>
+                <p style="color: var(--color-admin);">the guardian of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-admin);">
+                <h3>Unknown_Chef</h3>
+                <p style="color: var(--color-admin);">-Admin-/p>
+                <p style="color: var(--color-admin);">the guardian of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-admin);">
+                <h3>Unknown_Potato</h3>
+                <p style="color: var(--color-admin);">-Admin-</p>
+                <p style="color: var(--color-admin);">the guardian of the community</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>revi</h3>
+                <p style="color: var(--color-mod);">-Moderator-</p>
+                <p style="color: var(--color-mod);">the protector of the community</p>
+            </div>
+             <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>jon</h3>
+                <p style="color: var(--color-mod);">-Moderator-</p>
+                <p style="color: var(--color-mod);">the protector of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>Idk293</h3>
+                <p style="color: var(--color-mod);">-Moderator-</p>
+                <p style="color: var(--color-mod);">the protector of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>braxx001</h3>
+                <p style="color: var(--color-mod);">-Moderator-</p>
+                <p style="color: var(--color-mod);">the protector of the community</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-vip);">
+                <h3>H3NO</h3>
+                <p style="color: var(--color-vip);">-VIP-</p>
+                <p style="color: var(--color-vip);">the special members in the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-vip);">
+                <h3>Am123hegq</h3>
+                <p style="color: var(--color-vip);">-VIP-</p>
+                <p style="color: var(--color-vip);">the special members in the community</p>
+            </div>
+        </div>
+        <div class="dev-card" style="border-color: var(--color-vip);">
+                <h3>nescarlet</h3>
+                <p style="color: var(--color-vip);">-Artist-</p>
+                <p style="color: var(--color-vip);">the creative drawings behind the visuals</p>
+            </div>
+        </div>
+        <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>CLAW_MASTER</h3>
+                <p style="color: var(--color-mod);">-biggest fan-</p>
+                <p style="color: var(--color-mod);">the most dedicated supporter of the community</p>
+            </div>
+    </section>
+
+    <footer>
+        <p>© 2026 enjoy the game and chat :)</p>
+    </footer>
+
+    <script>
+        // --- FALLING EMOJI EFFECT ---
+        const container = document.getElementById('emoji-container');
+        const emojis = ['💬', '✨', '🚀', '💻', '🛠️', '📱'];
+
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = Math.random() * 3 + 5 + 's';
+            container.appendChild(emoji);
+
+            setTimeout(() => {
+                emoji.remove();
+            }, 8000);
+        }
+
+        setInterval(createEmoji, 600);
+
+        // --- ENTRANCE ANIMATION ---
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "scale(1)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.dev-card').forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "scale(0.8)";
+            card.style.transition = "all 0.5s ease-out";
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

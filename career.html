@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Always Chat | Careers</title>
+    <style>
+        /* --- ROBLOX WHITE VIBE --- */
+        :root {
+            --rbx-blue: #00A2FF;
+            --rbx-green: #00B06F;
+            --rbx-bg: #FFFFFF;
+            --card-gray: #F2F4F5;
+            --text: #393B3D;
+            
+            /* Rank Colors */
+            --color-owner: #FF4747;
+            --color-exec: #FF8C00;
+            --color-lead: #D4AF37;
+            --color-dev: #00A2FF;
+            --color-head-admin: #9B59B6;
+            --color-admin: #E67E22;
+            --color-mod: #2ECC71;
+            --color-vip: #F1C40F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "HCo Gotham SSm", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--rbx-bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* --- BACKGROUND EFFECTS --- */
+        #emoji-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 24px;
+            animation: fall linear forwards;
+            opacity: 0.4;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+            border-bottom: 2px solid #eee;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 800;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        nav a:hover { color: var(--rbx-blue); transform: scale(1.05); }
+
+        /* --- HERO SECTION --- */
+        .career-hero {
+            padding: 150px 10% 60px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- SECTIONS --- */
+        section {
+            position: relative;
+            z-index: 10;
+            padding: 80px 10%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-weight: 900;
+            text-align: center;
+        }
+
+        /* --- CAREER STEPS & COLLAB --- */
+        .career-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .career-step {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 35px;
+            border-radius: 25px;
+            border: 2px solid #eee;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .career-step:hover { 
+            border-color: var(--rbx-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .step-num {
+            background: var(--rbx-blue);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+            margin-right: 30px;
+            flex-shrink: 0;
+        }
+
+        .career-step h3 { font-size: 1.8rem; margin-bottom: 8px; }
+        .career-step p { line-height: 1.6; color: #555; font-size: 1.1rem; }
+
+        /* --- DEV GRID --- */
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .dev-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #eee;
+            text-align: center;
+            transition: 0.2s;
+        }
+
+        .dev-card:hover { transform: scale(1.03); }
+        .dev-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
+        .dev-card p { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; }
+
+        /* --- PLAY SECTION --- */
+        .play-section {
+            margin-top: 50px;
+            padding: 100px 20px;
+            background: var(--rbx-blue);
+            color: white;
+            text-align: center;
+            border-radius: 60px 60px 0 0;
+        }
+
+        .play-btn {
+            background: white;
+            color: var(--rbx-blue);
+            padding: 22px 50px;
+            border-radius: 50px;
+            font-size: 1.8rem;
+            text-decoration: none;
+            font-weight: 900;
+            display: inline-block;
+            margin-top: 30px;
+            transition: 0.3s;
+        }
+
+        .play-btn:hover { transform: scale(1.1); box-shadow: 0 15px 40px rgba(0,0,0,0.2); }
+
+    </style>
+</head>
+<body>
+
+    <div id="emoji-container"></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="#growth">Growth</a>
+        <a href="#collab">Collaboration</a>
+        <a href="#devs">The Team</a>
+        <a href="#play">Start Game</a>
+    </nav>
+
+    <header class="career-hero">
+        <h1 class="hero-title">Grow the Team</h1>
+        <p class="hero-subtitle">Building the future of social interaction on Roblox, one message at a time.</p>
+    </header>
+
+    <section id="growth">
+        <h2 class="section-title">The Career Path</h2>
+        <div class="career-grid">
+            <div class="career-step">
+                <div class="step-num">1</div>
+                <div>
+                    <h3>Starting with Dreams</h3>
+                    <p>Every great social empire begins with a single message. We started with the dream of bringing back open communication to every Robloxian.</p>
+                </div>
+            </div>
+
+            <div class="career-step" id="collab">
+                <div class="step-num">2</div>
+                <div>
+                    <h3>The Idea of Collab</h3>
+                    <p>Growth is better together! Our strategy involves a major collaboration with <strong>Chatbox</strong> to unify the community and expand our reach.</p>
+                </div>
+            </div>
+
+            <div class="career-step">
+                <div class="step-num">3</div>
+                <div>
+                    <h3>The Collab Executed</h3>
+                    <p>Mission accomplished! By merging the best of Always Chat and Chatbox, we've created a social powerhouse for all users.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="devs">
+        <h2 class="section-title">Development & Staff</h2>
+        <div class="dev-grid">
+            <div class="dev-card" style="border-color: var(--color-owner);">
+                <h3>Unknown</h3>
+                <p style="color: var(--color-owner);">[-Owner-]</p>
+                <p style="color: var(--color-owner);">the creator of the game</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-lead);">
+                <h3>queso</h3>
+                <p style="color: var(--color-lead);">-Lead Developer-</p>
+                 <p style="color: var(--color-lead);">the bridge to the ultimate game</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-lead);">
+                <h3>3AATROX</h3>
+                <p style="color: var(--color-lead);">-Lead Developer-</p>
+                <p style="color: var(--color-lead);">the bridge to the ultimate game</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-exec);">
+                <h3>saud</h3>
+                <p style="color: var(--color-exec);">-Executive Manager-</p>
+                <p style="color: var(--color-exec);">the bridge to the ultimate game</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>Unknown_Security</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the designing and creativity</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>duck</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the thinker of the updates</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>MULTIBLOX_Dev</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the builder of the features</p>
+            </div>
+             <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>MULTIBLOX_Dev</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the builder of the features</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>helloiamcoolboy</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the innovator of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-dev);">
+                <h3>Elmo</h3>
+                <p style="color: var(--color-dev);">-Developer-</p>
+                <p style="color: var(--color-dev);">the maker of the updates</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-head-admin);">
+                <h3>cream</h3>
+                <p style="color: var(--color-head-admin);">-Head Admin-</p>
+                <p style="color: var(--color-head-admin);">the leader of the staff</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-head-admin);">
+                <h3>creaminbeetweens</h3>
+                <p style="color: var(--color-head-admin);">-Head Admin-</p>
+                <p style="color: var(--color-head-admin);">the leader of the staff</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-admin);">
+                <h3>Universe123Plays</h3>
+                <p style="color: var(--color-admin);">-Admin-</p>
+                <p style="color: var(--color-admin);">the guardian of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-admin);">
+                <h3>Unknown_Chef</h3>
+                <p style="color: var(--color-admin);">-Admin-/p>
+                <p style="color: var(--color-admin);">the guardian of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-admin);">
+                <h3>Unknown_Potato</h3>
+                <p style="color: var(--color-admin);">-Admin-</p>
+                <p style="color: var(--color-admin);">the guardian of the community</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>revi</h3>
+                <p style="color: var(--color-mod);">-Moderator-</p>
+                <p style="color: var(--color-mod);">the protector of the community</p>
+            </div>
+             <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>jon</h3>
+                <p style="color: var(--color-mod);">-Moderator-</p>
+                <p style="color: var(--color-mod);">the protector of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>Idk293</h3>
+                <p style="color: var(--color-mod);">-Moderator-</p>
+                <p style="color: var(--color-mod);">the protector of the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>braxx001</h3>
+                <p style="color: var(--color-mod);">-Moderator-</p>
+                <p style="color: var(--color-mod);">the protector of the community</p>
+            </div>
+
+            <div class="dev-card" style="border-color: var(--color-vip);">
+                <h3>H3NO</h3>
+                <p style="color: var(--color-vip);">-VIP-</p>
+                <p style="color: var(--color-vip);">the special members in the community</p>
+            </div>
+            <div class="dev-card" style="border-color: var(--color-vip);">
+                <h3>Am123hegq</h3>
+                <p style="color: var(--color-vip);">-VIP-</p>
+                <p style="color: var(--color-vip);">the special members in the community</p>
+            </div>
+        </div>
+        <div class="dev-card" style="border-color: var(--color-vip);">
+                <h3>nescarlet</h3>
+                <p style="color: var(--color-vip);">-Artist-</p>
+                <p style="color: var(--color-vip);">the creative drawings behind the visuals</p>
+            </div>
+        </div>
+        <div class="dev-card" style="border-color: var(--color-mod);">
+                <h3>CLAW_MASTER</h3>
+                <p style="color: var(--color-mod);">-biggest fan-</p>
+                <p style="color: var(--color-mod);">the most dedicated supporter of the community</p>
+            </div>
+    </section>
+
+    <section id="play" class="play-section">
+        <h1>Ready to start the game?</h1>
+        <p>Your journey in the Always Chat universe begins here.</p>
+        <a href="#" class="play-btn">PLAY NOW :)</a>
+    </section>
+
+    <script>
+        const container = document.getElementById('emoji-container');
+        const emojis = ['💬', '✨', '🚀', '🛠️', '🤝', '🎉', '🌟'];
+        
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('emoji');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.top = '-50px';
+            emoji.style.animationDuration = Math.random() * 3 + 4 + 's';
+            container.appendChild(emoji);
+            
+            // Clean up emojis after they fall
+            setTimeout(() => { emoji.remove(); }, 6000);
+        }
+
+        // Create emojis regularly
+        setInterval(createEmoji, 400);
+    </script>
+</body>
+</html>
